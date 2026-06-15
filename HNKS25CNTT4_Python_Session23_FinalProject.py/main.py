@@ -1,6 +1,6 @@
-from hrm_package.ui_display import display_records
-from hrm_package.attendance_logic import clock_in, clock_out
-from hrm_package.time_calc import evaluate_flex_time
+from hrm_package.ui_display import display_records as display_shifts
+from hrm_package.attendance_logic import clock_in as check_in_shifts, clock_out as check_out_shifts
+from hrm_package.time_calc import evaluate_flex_time as evaluate_shifts
 
 attendance_book = [
     {"id": "NV01", "name": "Nguyễn Văn A", "times": ("08:30", "17:30")},
@@ -21,16 +21,16 @@ Chọn chức năng (1-5): ''').strip()
     
     match choice:
         case "1":
-            display_records(attendance_book)
+            display_shifts(attendance_book)
 
         case "2":
-            clock_in(attendance_book)
+            check_in_shifts(attendance_book)
 
         case "3":
-            clock_out(attendance_book)
+            check_out_shifts(attendance_book)
 
         case "4":
-            evaluate_flex_time(attendance_book)
+            evaluate_shifts(attendance_book)
 
         case "5":
             print("Thoát chương trình")
